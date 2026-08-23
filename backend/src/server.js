@@ -192,9 +192,9 @@ app.post('/ordem-servico', async (req, res) => {
   try {
     const resultado = await pool.query(
       `INSERT INTO ordem_servico (veiculo_id, servico_id, valor, status, data_entrada, data_saida) 
-       VALUES ($1, $2, $3, $4, NOW(), CASE WHEN $4 = 'concluído' THEN NOW() ELSE NULL END) 
+       VALUES ($1, $2, $3, $4, NOW(), CASE WHEN $5 = 'concluído' THEN NOW() ELSE NULL END) 
        RETURNING *`,
-      [req.body.veiculo_id, req.body.servico_id, req.body.valor, req.body.status]
+      [req.body.veiculo_id, req.body.servico_id, req.body.valor, req.body.status, req.body.status]
     );
     res.json(resultado.rows[0]);
   } catch (err) {
