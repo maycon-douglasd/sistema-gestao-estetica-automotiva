@@ -160,6 +160,59 @@ nav button.ativo {
   gap: 20px;
 }
 
+.tela-bloqueio {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.card-bloqueio {
+  background-color: var(--cor-card);
+  border-radius: 12px;
+  padding: 32px 24px;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+}
+
+.card-bloqueio h2 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.card-bloqueio p {
+  font-size: 14px;
+  color: var(--cor-texto-secundario);
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.card-bloqueio form {
+  border-top: 1px solid #3a3d45;
+  padding-top: 16px;
+  margin-top: 4px;
+}
+
+.acesso-autorizado {
+  font-size: 12px !important;
+  color: var(--cor-texto-secundario);
+  margin-bottom: 8px !important;
+}
+
+.card-bloqueio input {
+  width: 100%;
+  margin-bottom: 10px;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+.card-bloqueio button {
+  width: 100%;
+}
+
 @media (max-width: 768px) {
   .layout {
     flex-direction: column;

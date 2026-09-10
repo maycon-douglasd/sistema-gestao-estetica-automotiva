@@ -13,6 +13,8 @@ function App() {
   const [mensagem, setMensagem] = useState('')
   const [tipoMensagem, setTipoMensagem] = useState('')
   const [secaoAtiva, setSecaoAtiva] = useState('produtos')
+  const [autenticado, setAutenticado] = useState(localStorage.getItem('autorizado') === 'sim')
+  const [senhaDigitada, setSenhaDigitada] = useState('')
 
   useEffect(() => {
     if (mensagem) {
@@ -21,6 +23,38 @@ function App() {
       }, 4000)
     }
   }, [mensagem])
+
+  function verificarSenha(e) {
+    e.preventDefault()
+    if (senhaDigitada === 'jn2026') {
+      localStorage.setItem('autorizado', 'sim')
+      setAutenticado(true)
+    } else {
+      alert('Senha incorreta')
+    }
+  }
+
+  if (!autenticado) {
+    return (
+      <div className="tela-bloqueio">
+        <div className="card-bloqueio">
+          <h2>Ambiente de demonstração</h2>
+          <p>Este link gratuito de testes expirou. Fale com o desenvolvedor para migrar para o ambiente definitivo.</p>
+
+          <form onSubmit={verificarSenha}>
+            <p className="acesso-autorizado">Acesso autorizado</p>
+            <input
+              type="password"
+              value={senhaDigitada}
+              onChange={(e) => setSenhaDigitada(e.target.value)}
+              placeholder="Senha"
+            />
+            <button type="submit">Entrar</button>
+          </form>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <div>
