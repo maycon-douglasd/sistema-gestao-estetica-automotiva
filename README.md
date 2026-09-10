@@ -4,6 +4,8 @@ Sistema completo de gestão para estéticas automotivas: controle de estoque, cl
 
 🔗 **Demo ao vivo:** [estetica-automotiva-orpin.vercel.app](https://estetica-automotiva-orpin.vercel.app)
 
+> ⚠️ O ambiente de demonstração é protegido por senha, já que utiliza dados reais de um cliente. Entre em contato comigo para solicitar acesso.
+
 ---
 
 ## Sobre o projeto
